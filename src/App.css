@@ -1,0 +1,426 @@
+/* ================= FONTS ================= */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+
+/* ================= THEME COLORS ================= */
+:root {
+  --primary: #3b82f6;
+  --primary-hover: #2563eb;
+  --danger: #ef4444;
+
+  --text-main: #0f172a;
+  --text-sub: #64748b;
+
+  --border: rgba(0, 0, 0, 0.08);
+
+  --radius-lg: 32px;
+  --radius-md: 16px;
+
+  --shadow-sm: 0 8px 24px rgba(0,0,0,0.08);
+  --shadow-md: 0 20px 60px rgba(0,0,0,0.15);
+
+  --gradient: linear-gradient(135deg, #3b82f6, #10b981);
+}
+
+/* ================= GLOBAL ================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, sans-serif;
+  background: linear-gradient(145deg, #6876ab, #bae6fd);
+  color: var(--text-main);
+  display: flex;
+  justify-content: center;
+  padding: 0px;
+}
+
+/* ================= BIG APP CONTAINER ================= */
+.app {
+  width: 100%;
+  max-width: 1800px;
+  min-height: 90vh;
+  padding: 40px 50px;
+  border-radius: var(--radius-lg);
+
+  background: linear-gradient(
+    135deg,
+    #424e59,
+    #6b7493,
+    #356668
+  );
+
+  box-shadow: var(--shadow-md);
+  border: 1px solid rgba(0,0,0,0.05);
+}
+
+/* ================= HEADER ================= */
+h1 {
+  font-size: 3rem;
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 60px;
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+
+/* ================= ROLE SWITCH ================= */
+.role-switch {
+  display: flex;
+  
+  padding: 2px;
+  
+  box-shadow: var(--shadow-sm);
+}
+
+.role-switch button {
+  border: none;
+  padding: 8px 10px;
+  border-radius: 200px;
+  font-size: 1.1rem;
+  font-weight: 400;
+  cursor: pointer;
+  background: transparent;
+  color: white;
+  transition: 0.3s;
+}
+
+.role-switch button.active {
+  background: var(--gradient);
+  color: rgb(255, 255, 255);
+  box-shadow: var(--shadow-md);
+}
+
+/* ================= RECORD LIST ================= */
+.record-list {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* ================= RECORD HEADER ================= */
+.record-header {
+  display: grid;
+  grid-template-columns: 3fr 1.5fr 1.5fr 1.5fr auto;
+  padding: 20px 32px;
+  font-weight: 600;
+  color: var(--text-sub);
+  background: #46474e;
+  border-radius: var(--radius-md);
+}
+
+/* ================= RECORD CARD ================= */
+.record-card {
+  display: grid;
+  grid-template-columns: 3fr 1.5fr 1.5fr 1.5fr auto;
+  align-items: center;
+  padding: 8px 8px;
+  background: rgb(246, 248, 248);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: 0.35s;
+}
+
+/* .record-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md);
+} */
+
+/* ================= RECORD FIELDS ================= */
+.record-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.record-category,
+.record-priority,
+.record-status {
+  font-size: 1.25rem;
+  color: var(--text-sub);
+}
+/* BIG DROPDOWN (STATUS & PRIORITY) */
+.record-card select {
+  width: 80%;
+  min-width: 90px;
+  font-size: 1rem;        /* BIG TEXT */
+  padding: 10px 12px;        /* BIG HEIGHT */
+  border-radius: 10px;
+  border: 2px solid #93c5fd;
+  background: linear-gradient(135deg, #f8fafc, #eef2ff);
+  color: #0f172a;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+/* Hover effect */
+.record-card select:hover {
+  border-color: #0e0f0f;
+  box-shadow: 0 8px 20px rgba(59, 130, 246, 0.25);
+}
+
+/* Focus effect */
+.record-card select:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.25);
+}
+
+/* Disabled dropdown */
+.record-card select:disabled {
+  background: linear-gradient(135deg, #e5e7eb, #cbd5f5);
+  color: #6b7280;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* ================= BIG SELECT ================= */
+.status-dropdown,
+.priority-select {
+  font-size: 1.25rem;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 2px solid rgba(59,130,246,0.3);
+  background: #8bb9e7;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.status-dropdown:focus,
+.priority-select:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+/* ================= STATUS TAGS ================= */
+.record-status span {
+  padding: 8px 10px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.open { background:#dbeafe; color:#1d4ed8; }
+.in-progress { background:#fef3c7; color:#92400e; }
+.closed { background:#fee2e2; color:#991b1b; }
+
+/* ================= PRIORITY TAGS ================= */
+.priority.high {
+  background:#fee2e2;
+  color:#991b1b;
+  padding: 8px 10px;
+}
+
+.priority.medium {
+  background:#ffedd5;
+  color:#9a3412;
+  padding: 8px 10px;
+}
+
+.priority.low {
+  background:#dcfce7;
+  color:#166534;
+  padding: 8px 10px;
+}
+
+/* ================= ACTION BUTTONS ================= */
+.action-row {
+  display: flex;
+  gap: 16px;
+}
+
+.btn-status,
+.btn-delete {
+  padding: 8px 10px;
+  font-size: 0.95rem;
+  border-radius: var(--radius-md);
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.btn-status {
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  color: white;
+}
+
+.btn-delete {
+  background: linear-gradient(135deg, #ef4444, #b91c1c);
+  color: white;
+}
+
+.btn-status:hover,
+.btn-delete:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 1200px) {
+  .record-card,
+  .record-header {
+    grid-template-columns: 2fr 1fr 1fr auto;
+  }
+}
+
+@media (max-width: 900px) {
+  .record-card,
+  .record-header {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .action-row {
+    flex-direction: column;
+  }
+}
+/* ================= CLOSED / DISABLED RECORD ================= */
+.record-card.disabled {
+  background: linear-gradient(135deg, #7fb6ed, #88acf3);
+  opacity: 0.85;
+}
+
+/* ================= DISABLED BUTTON ================= */
+.btn-status:disabled,
+.btn-delete:disabled {
+  background: linear-gradient(135deg, #e5e7eb, #cbd5f5);
+  color: #3f4b61;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Remove hover on disabled */
+.btn-status:disabled:hover,
+.btn-delete:disabled:hover {
+  transform: none;
+  box-shadow: none;
+}
+/* ---------- Role Select Dropdown ---------- */
+.role-select {
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+.role-select label {
+  margin-right: 8px;
+  font-weight: 600;
+}
+
+.role-select select {
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  background-color: #dfbef3;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+.role-select select:hover {
+  border-color: #111112;
+  background-color: #f0f0f3;
+}
+.role-label {
+  color: #c0f166; /* Your desired color */
+  font-size: 16px;
+  font-weight: 1200; /* optional */
+}
+.btn-delete:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+/* Visually indicate closed row */
+.record-closed {
+  opacity: 0.6;             /* faded look */
+  pointer-events: none;      /* disable all interactions inside the row */
+  background-color: #f3f3f3; /* optional gray background */
+}
+
+/* Make Status dropdown clickable even when row is closed */
+.record-closed .record-status select {
+  pointer-events: auto;
+  opacity: 1;               /* make sure Status looks normal */
+}
+
+/* Delete button still clickable if needed */
+.record-closed .btn-delete {
+  pointer-events: auto;
+  opacity: 1;
+}
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+}
+
+.modal {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  width: 400px;
+  max-width: 90%;
+}
+
+.modal input, .modal select {
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 8px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.btn-cancel {
+  background: #ccc;
+}
+.error {
+  color: red;
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+}
+.add-record-btn {
+  background: linear-gradient(135deg, #6366f1, #4f46e5);
+  color: #ffffff;
+  padding: 8px 10px;
+  border: none;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 10px 25px rgba(79, 70, 229, 0.35);
+  transition: all 0.25s ease;
+}
+
+/* .add-record-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(79, 70, 229, 0.45);
+} */
+
+.add-record-btn:active {
+  transform: scale(0.97);
+}
+
+.add-record-btn:disabled {
+  background: #c7d2fe;
+  cursor: not-allowed;
+  box-shadow: none;
+}
